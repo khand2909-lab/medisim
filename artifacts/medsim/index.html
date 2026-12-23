@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MEDSIM - Your hospital. Your patients. Your decisions.</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div id="main-menu">
+  <h1>MEDSIM</h1>
+  <p class="tagline">Your hospital. Your patients. Your decisions.</p>
+  <button id="start-btn">Start Simulation</button>
+  <button id="explore-btn">Explore Hospital</button>
+  <div id="settings">Settings: Desktop controls (WASD + Mouse)</div>
+</div>
+<div id="hud" style="display:none;">
+  <div id="obs-monitor">
+    <h3>Observations</h3>
+    <div>HR: <span id="hr">--</span></div>
+    <div>BP: <span id="bp">--</span></div>
+    <div>RR: <span id="rr">--</span></div>
+    <div>SpO2: <span id="spo2">--</span></div>
+    <div>Temp: <span id="temp">--</span></div>
+    <div>GCS: <span id="gcs">--</span></div>
+    <div>NEWS2: <span id="news">--</span></div>
+  </div>
+  <div id="prompt">Press E to interact</div>
+  <div id="chat-panel" style="display:none;">
+    <div id="transcript"></div>
+    <input id="chat-input" placeholder="Speak or type...">
+    <button id="talk-btn">Talk (Voice)</button>
+    <button id="send-btn">Send</button>
+  </div>
+  <div id="action-panel" style="display:none;">
+    <h3>A-E Assessment & Management</h3>
+    <button onclick="assess('airway')">Airway</button>
+    <button onclick="assess('breathing')">Breathing</button>
+    <button onclick="assess('circulation')">Circulation</button>
+    <button onclick="assess('disability')">Disability</button>
+    <button onclick="assess('exposure')">Exposure</button>
+    <button onclick="requestInvest('bloods')">Request Bloods</button>
+    <button onclick="requestInvest('cxr')">CXR</button>
+    <button onclick="requestInvest('ecg')">ECG</button>
+    <button onclick="giveTreatment('oxygen')">Give O2</button>
+    <button onclick="giveTreatment('fluids')">IV Fluids</button>
+    <button onclick="giveTreatment('antibiotics')">Antibiotics</button>
+    <button onclick="escalate()">Escalate to ICU</button>
+    <button onclick="endScenario()">Complete Scenario</button>
+  </div>
+  <div id="feedback" style="display:none;"></div>
+</div>
+<div id="crosshair"></div>
+<script src="game.js"></script>
+</body>
+</html>

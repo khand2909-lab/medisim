@@ -1,0 +1,88 @@
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --color-paper: #f3f6f5;
+  --color-ink: #16343a;
+  --color-mist: #5c7276;
+  --color-foam: #fffcf8;
+  --color-teal: #0e7c72;
+  --color-line: #d3e0de;
+  --color-alert: #9f2d2d;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@keyframes pov-in {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+
+.pov-walk {
+  animation: pov-in 2.5s ease-out forwards;
+}
+
+.pov-run {
+  animation: pov-in 0.85s linear forwards;
+}
+
+.ecg-trace {
+  stroke-dasharray: 90;
+  animation: ecg-scroll 1.6s linear infinite;
+}
+
+@keyframes ecg-scroll {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+button { transition: transform 120ms ease, filter 120ms ease; }
+button:hover { filter: brightness(1.07); }
+button:active { transform: scale(0.96); }
+.case-load { animation: rise 420ms ease-out; }
+.convulsion { animation: bed-shake 120ms linear infinite; }
+.limb-l { transform-origin: 150px 100px; animation: flail 150ms ease-in-out infinite alternate; }
+.limb-r { transform-origin: 214px 108px; animation: flail 150ms ease-in-out infinite alternate-reverse; }
+@keyframes bed-shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -2px); }
+  50% { transform: translate(-3px, 1px); }
+  75% { transform: translate(2px, 2px); }
+}
+@keyframes flail {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(24deg); }
+}
+.stars { font-size: 2rem; letter-spacing: 0.2em; color: #d99a00; }
+.thinking { display: inline-block; animation: pulse-dots 900ms ease-in-out infinite alternate; }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+@keyframes pulse-dots { to { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) {
+  button, .debrief, .thinking, .case-load, .convulsion, .limb-l, .limb-r { animation: none; transition: none; }
+}
